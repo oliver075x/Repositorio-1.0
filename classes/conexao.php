@@ -8,10 +8,10 @@ class conectar{
 
     public function conexao(){
 
-        $conexao = mysqli_connect($this->servidor, $this->user, $this->password, $this->bd);
+        $conexao = new mysqli($this->servidor, $this->user, $this->password, $this->bd);
 
-        if(!$conexao){
-            die("Conexao Falhou!: " . mysqli_connect_error());
+        if($conexao->connect_error){
+            die("Erro na conexão: " . $conexao->connect_error);
         }
 
 
